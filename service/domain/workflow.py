@@ -1,6 +1,6 @@
 """Expose the catering quote workflow to the service action dispatcher."""
 
-from . import capacity, commitments, offers, recall, territory
+from . import capacity, commitments, dispatch, offers, recall, territory
 
 
 def configure(db):
@@ -8,6 +8,7 @@ def configure(db):
     offers.configure(db)
     capacity.configure(db)
     commitments.configure(db)
+    dispatch.configure(db)
 
 
 ACTIONS = {
@@ -29,4 +30,8 @@ ACTIONS = {
     "release-quote": commitments.release,
     "quote-hold-activity": commitments.activity,
     "daily-quote-holds": commitments.daily_holds,
+    "request-replacements": dispatch.request,
+    "plan-replacements": dispatch.plan,
+    "replacement-status": dispatch.detail,
+    "confirm-replacement": dispatch.confirm,
 }

@@ -11,5 +11,9 @@ POST 请求使用 application/json 和固定 Content-Length，最多 256 KiB。�
 `{"error":{"code":"…","message":"…"}}`。400 表示请求格式错误，404 表示路由或动作
 不存在，409 表示状态冲突，422 表示业务参数非法，503 表示暂时不可用。
 
+替代相关动作：`request-replacements`、`plan-replacements`、`replacement-status`、
+`confirm-replacement`。确认携带 `expected_offer_revision` 与
+`expected_capacity_revision`，仅在读取时仍有效且余量足够的报价可确认。
+
 只有明确声明可重放的动作才使用 Idempotency-Key。业务读取始终重新读取状态或权限。
 审计接口只返回动作、时间和输入摘要。

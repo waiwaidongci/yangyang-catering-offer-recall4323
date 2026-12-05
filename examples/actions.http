@@ -19,3 +19,35 @@ Content-Type: application/json
     "civic"
   ]
 }
+
+###
+
+POST {{base}}/v1/actions/request-replacements
+Content-Type: application/json
+
+{
+  "booking_id": "hold-a",
+  "offers": [
+    {"offer_id": "gate-kitchen", "expected_offer_revision": 1,
+     "expected_capacity_revision": 1}
+  ]
+}
+
+###
+
+POST {{base}}/v1/actions/plan-replacements
+Content-Type: application/json
+
+{}
+
+###
+
+POST {{base}}/v1/actions/confirm-replacement
+Content-Type: application/json
+
+{
+  "booking_id": "hold-a",
+  "offer_id": "gate-kitchen",
+  "expected_offer_revision": 1,
+  "expected_capacity_revision": 1
+}
